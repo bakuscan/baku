@@ -1,0 +1,48 @@
+# Full stack: Postgres + web app + background worker.
+#   docker compose up --build
+# Then open http://localhost:3000. Put provider keys in .env (see .env.example).
+# On a shared server also set WEB_PORT and POSTGRES_PASSWORD there.
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: webaudit
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-webaudit}"
+      POSTGRES_DB: webaudit
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U webaudit"]
+      interval: 5s
+      retries: 10
+
+  web:
+    build: { context: ., args: { APP_URL: "${APP_URL:-}" } }
+    env_file: [{ path: .env, required: false }]
+    environment:
+      DATABASE_URL: postgresql://webaudit:${POSTGRES_PASSWORD:-webaudit}@postgres:5432/webaudit
+      DATABASE_AUTO_MIGRATE: "true"
+      WORKER_MODE: external
+    restart: unless-stopped
+    ports: ["127.0.0.1:${WEB_PORT:-3000}:3000"]
+    volumes: [appdata:/data]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  worker:
+    build: { context: ., args: { APP_URL: "${APP_URL:-}" } }
+    command: ["npm", "run", "worker"]
+    restart: unless-stopped
+    env_file: [{ path: .env, required: false }]
+    environment:
+      DATABASE_URL: postgresql://webaudit:${POSTGRES_PASSWORD:-webaudit}@postgres:5432/webaudit
+      WORKER_CONCURRENCY: "2"
+    # Screenshots are written by workers and served by the web app.
+    volumes: [appdata:/data]
+    shm_size: 1gb
+    depends_on:
+      web: { condition: service_started }
+
+volumes:
+  pgdata:
+  appdata:

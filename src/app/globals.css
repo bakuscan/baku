@@ -1,0 +1,283 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Dark styles apply inside html.dark, except within an explicitly light island (.light). */
+@custom-variant dark (&:is(.dark *):not(:is(.light, .light *)));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-critical: var(--critical);
+  --color-unavailable: var(--unavailable);
+  --color-info: var(--info);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --font-pixel: var(--font-pixel);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * Baku design tokens: aqua and teal (#b8a2ff, #5b3fd6) on the near-black of inkonchain.com (#0f0e12, #08070a, #302d35).
+ * Dark is the default theme (html.dark); without the class the page is light (see ThemeToggle).
+ * Panels of ink, the scan log and browser frames carry .dark themselves and stay dark in both.
+ * Semantic status colors: success (positive finding), warning, critical,
+ * unavailable (missing data - never implies a negative finding), info.
+ */
+:root {
+  --background: #ffffff;
+  --foreground: #0f0e12;
+  --card: #ffffff;
+  --card-foreground: #0f0e12;
+  --popover: #ffffff;
+  --popover-foreground: #0f0e12;
+  --primary: #5b3fd6;
+  --primary-foreground: #ffffff;
+  --secondary: #f1eef5;
+  --secondary-foreground: #0f0e12;
+  --muted: #f4f2f7;
+  --muted-foreground: #66616f;
+  --accent: #e7ddff;
+  --accent-foreground: #0f0e12;
+  --destructive: #c4473a;
+  --border: #e7e4ec;
+  --input: #aaa4b3;
+  --ring: #5b3fd6;
+  --success: #2f7d3a;
+  --warning: #95600f;
+  --critical: #bd3f32;
+  --unavailable: #746e7d;
+  --info: #3f6fa8;
+  --chart-1: #5b3fd6;
+  --chart-2: #6a9bcc;
+  --chart-3: #2f7d3a;
+  --chart-4: #c9a14a;
+  --chart-5: #c4473a;
+  --radius: 1rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f0e12;
+  --sidebar-primary: #5b3fd6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e7ddff;
+  --sidebar-accent-foreground: #0f0e12;
+  --sidebar-border: #e7e4ec;
+  --sidebar-ring: #5b3fd6;
+  --btn: #efecf3;
+  --btn-hover: #e3dfe9;
+  --btn-ink: #3b3742;
+  --btn-raise: 0 2px 6px rgb(15 14 18 / 10%), inset 0 2px 0 rgb(255 255 255 / 85%);
+  --bar-raise: inset 0 0 0 1px var(--border), 0 8px 28px rgb(15 14 18 / 12%);
+  --line: rgb(15 14 18 / 18%);
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0f0e12;
+  --foreground: #f7f5fa;
+  --card: #0f0e12;
+  --card-foreground: #f7f5fa;
+  --popover: #17151b;
+  --popover-foreground: #f7f5fa;
+  --primary: #b8a2ff;
+  --primary-foreground: #0f0e12;
+  --secondary: #232028;
+  --secondary-foreground: #f7f5fa;
+  --muted: #1c1a20;
+  --muted-foreground: #9d98a5;
+  --accent: #5b3fd6;
+  --accent-foreground: #f7f5fa;
+  --destructive: #ff8f7d;
+  --border: #302d35;
+  --input: #45414c;
+  --ring: #b8a2ff;
+  --success: #86dd86;
+  --warning: #e3b55b;
+  --critical: #ff8f7d;
+  --unavailable: #918b99;
+  --info: #9fc3f0;
+  --chart-1: #b8a2ff;
+  --chart-2: #9fc3f0;
+  --chart-3: #86dd86;
+  --chart-4: #e3b55b;
+  --chart-5: #ff8f7d;
+  --sidebar: #0f0e12;
+  --sidebar-foreground: #e0dce5;
+  --sidebar-primary: #b8a2ff;
+  --sidebar-primary-foreground: #0f0e12;
+  --sidebar-accent: #5b3fd6;
+  --sidebar-accent-foreground: #f7f5fa;
+  --sidebar-border: #302d35;
+  --sidebar-ring: #b8a2ff;
+  --btn: #232028;
+  --btn-hover: #302d35;
+  --btn-ink: #c9c4d0;
+  --btn-raise: 0 3px 9px rgb(0 0 0 / 25%), inset 0 2px 0 rgb(255 255 255 / 9%);
+  --bar-raise: inset 0 0 0 1px var(--border), inset 0 1.5px 0 rgb(255 255 255 / 9%), 0 8px 28px rgb(0 0 0 / 50%);
+  --line: rgb(255 255 255 / 18%);
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  /* A dark island inside the light theme. */
+  .dark {
+    color: var(--foreground);
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .surface {
+    @apply rounded-3xl border border-border bg-card;
+  }
+  .text-gradient {
+    background-image: linear-gradient(100deg, var(--primary), #e0d4ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@keyframes scan-sweep {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(400%); }
+}
+.animate-scan-sweep {
+  animation: scan-sweep 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan-sweep { animation: none; }
+}
+
+
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none; }
+}
+
+@keyframes loading-bar {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+
+/* Flat panels: one solid surface, one hairline, no shine. */
+.pane { isolation: isolate; background: var(--card); box-shadow: inset 0 0 0 1px var(--border); }
+[data-slot="button"] { border-radius: 999px; }
+
+/* Where the ink stands: fills its parent to --level, with a moving surface. */
+.ink-level { --ink: #5b3fd6; position: absolute; z-index: -1; inset: auto 0 0; height: var(--level); background: var(--ink); animation: ink-fill 1.6s cubic-bezier(0.3, 1.25, 0.5, 1) backwards; }
+.ink-level::before, .ink-level::after { content: ""; position: absolute; left: 0; bottom: calc(100% - 2px); width: max(200%, 480px); height: 22px; background: var(--ink); -webkit-mask: var(--wave) 0 0 / 240px 100% repeat-x; mask: var(--wave) 0 0 / 240px 100% repeat-x; --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 22' preserveAspectRatio='none'%3E%3Cpath d='M0 11C40 -3 80 -3 120 11S200 25 240 11V22H0Z'/%3E%3C/svg%3E"); animation: ink-wave 5s linear infinite; }
+.ink-level::before { opacity: 0.45; height: 30px; animation-duration: 8s; animation-direction: reverse; }
+.ink-level.is-small::before { height: 12px; }
+.ink-level.is-small::after { height: 8px; }
+.ink-level.is-small::before, .ink-level.is-small::after { -webkit-mask-size: 120px 100%; mask-size: 120px 100%; animation-name: ink-wave-small; }
+@keyframes ink-wave { to { transform: translateX(-240px); } }
+@keyframes ink-wave-small { to { transform: translateX(-120px); } }
+@keyframes ink-fill { from { height: 0; } }
+@media (prefers-reduced-motion: reduce) { .ink-level, .ink-level::before, .ink-level::after { animation: none; } }
+
+@media print {
+  .pane, .bg-card { background: var(--card); }
+  .ink-level, .ink-level::before, .ink-level::after { animation: none; }
+}
+
+/* One button look everywhere: a round pill, lit along its top edge. The main action is aqua in both themes. */
+@layer components {
+  .cta { background: #b8a2ff; color: #0f0e12; }
+  .cta:hover { background: #e0d4ff; }
+}
+[data-slot="button"]:is([data-variant="default"], [data-variant="outline"], [data-variant="secondary"], [data-variant="destructive"]):not(:focus-visible) { box-shadow: var(--btn-raise); }
+[data-slot="button"][data-variant="default"], .hm-btn-primary { --btn-raise: 0 3px 9px rgb(0 0 0 / 18%), inset 0 2px 0 rgb(255 255 255 / 55%); }
+[data-slot="button"]:is([data-variant="outline"], [data-variant="secondary"]) { border-color: transparent; background: var(--btn); }
+[data-slot="button"]:is([data-variant="outline"], [data-variant="secondary"]):is(:hover, [aria-expanded="true"]) { background: var(--btn-hover); }
+
+/* The same pill for tabs and jump links; the current one is teal. */
+.pill { display: inline-flex; flex: none; align-items: center; gap: 6px; height: 34px; padding-inline: 14px; border: 0; border-radius: 999px; background: var(--btn); color: var(--btn-ink); font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; box-shadow: var(--btn-raise); }
+.pill:hover { background: var(--btn-hover); color: var(--foreground); }
+.pill:is([aria-selected="true"], [aria-pressed="true"]) { background: #5b3fd6; color: #fff; box-shadow: 0 3px 9px rgb(0 0 0 / 25%), inset 0 2px 0 rgb(255 255 255 / 18%); }
+.pill:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* App header: one solid pill with everything in it. */
+.app-bar { display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px; border-radius: 999px; background: var(--popover); box-shadow: var(--bar-raise); }
+.app-bar-links { display: none; }
+@media (min-width: 80rem) {
+  .app-bar { width: auto; }
+  .app-bar-links { display: block; margin-inline: 4px 8px; }
+}
+
+/* Expanding tabs: round icon links, the current one opens to its label. */
+.xtabs { display: flex; align-items: center; gap: 8px; }
+.xtab { display: flex; flex: none; align-items: center; height: 40px; padding-inline: 11px; border-radius: 999px; border: 0; background: var(--btn); color: var(--btn-ink); box-shadow: var(--btn-raise); cursor: pointer; }
+.xtab:hover { background: var(--btn-hover); color: var(--foreground); }
+.xtab[aria-current] { background: #5b3fd6; color: #fff; box-shadow: 0 4px 12px rgb(0 0 0 / 22%), inset 0 2px 0 rgb(255 255 255 / 18%); }
+.xtab:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.xtab > svg { flex: none; width: 18px; height: 18px; }
+.xtab-label { overflow: hidden; font-size: 14px; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; }
+.xtab-label > span { display: block; padding-inline: 8px 5px; }
+
+/* Theme button: the icon shows the theme it leads to. The new theme opens as a circle from the button (theme-toggle.tsx). */
+.theme-toggle > .lucide-moon, .dark .theme-toggle > .lucide-sun { display: block; animation: theme-icon 500ms cubic-bezier(0.34, 1.6, 0.5, 1); }
+.theme-toggle > .lucide-sun, .dark .theme-toggle > .lucide-moon { display: none; }
+@keyframes theme-icon { from { rotate: -120deg; scale: 0.3; } }
+[data-theme-change]::view-transition-old(root), [data-theme-change]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+[data-theme-change] :is(.hm-card, .hm-faq details, .hm-puck) { transition: none; }
+@media (prefers-reduced-motion: reduce) { .theme-toggle > svg { animation: none !important; } }
+/* Phones: the X link gives way on the narrowest bars. */
+@media (max-width: 26rem) { .app-bar .x-link { display: none; } }
