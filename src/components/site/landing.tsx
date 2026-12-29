@@ -205,7 +205,7 @@ export function Landing() {
     <div className="cx" ref={root}>
       <header className={`site-head${open ? " is-open" : ""}`}>
         <div className="head-bar">
-          <Link className="brand" href="/" aria-label={`${name}, home`}><img className="brand-logo" src="/brand/logo-mark.svg" alt="" width="34" height="34" /><span className="brand-name">{name.toLowerCase()}</span></Link>
+          <Link className="brand" href="/" aria-label={`${name}, home`}><img className="brand-logo" src="/brand/logo-mark.png" alt="" width="34" height="34" /><span className="brand-name">{name.toLowerCase()}</span></Link>
           <nav className="nav" id="cx-nav" aria-label="Main">
             <a className="lnk" href="#checks">Checks</a>
             <a className="lnk" href="#how">How it works</a>

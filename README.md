@@ -230,5 +230,5 @@ tests/                fixtures (TEST DATA), database helpers, browser specs
 
 <p align="center">
   <br>
-  <img src="public/brand/logo-mark.svg" width="56" alt="Baku logo">
+  <img src="public/brand/logo-mark.png" width="56" alt="Baku logo">
 </p>
