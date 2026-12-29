@@ -61,10 +61,15 @@ export async function findOrCreateWalletUser(input: { address: string; displayNa
   const role: UserRole = adminWallets().has(wallet) ? "admin" : "user";
   return asSystem(async (q) => {
     const existing = (
-      await q.query<{ id: string; disabled_at: string | null }>("SELECT id, disabled_at FROM users WHERE wallet_address = $1", [wallet])
+      await q.query<{ id: string; role: UserRole; disabled_at: string | null }>("SELECT id, role, disabled_at FROM users WHERE wallet_address = $1", [wallet])
     ).rows[0];
     if (existing) {
       if (existing.disabled_at) throw new AuthError("This account has been disabled.", "disabled");
+      // ADMIN_WALLETS is the source of truth: a wallet taken off the list loses admin at its next sign-in.
+      if (existing.role !== role) {
+        await q.query("UPDATE users SET role = $2 WHERE id = $1", [existing.id, role]);
+        await audit(q, { userId: existing.id, action: "user.role_sync", entityType: "user", entityId: existing.id, ip: input.ip, data: { from: existing.role, to: role } });
+      }
       return existing.id;
     }
     const { rows } = await q.query<{ id: string }>("INSERT INTO users (wallet_address, role) VALUES ($1,$2) RETURNING id", [wallet, role]);

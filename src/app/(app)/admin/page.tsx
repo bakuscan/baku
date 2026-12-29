@@ -169,6 +169,7 @@ async function AdminConsole() {
   const s = data.stats;
   return (
     <div className="space-y-6">
+      <PageHeader title="Admin" description="Users, job queue, integration health, usage limits and error review." />
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {[
           ["Users", s.users],
@@ -348,7 +349,6 @@ async function AdminConsole() {
 export default function AdminPage() {
   return (
     <div className="mx-auto max-w-[1400px]">
-      <PageHeader title="Admin" description="Users, job queue, integration health, usage limits and error review." />
       <Suspense fallback={<Skeleton className="h-96 rounded-3xl" />}>
         <AdminConsole />
       </Suspense>

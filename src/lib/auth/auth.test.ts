@@ -98,6 +98,14 @@ describe("accounts and sessions", () => {
     const id = await findOrCreateWalletUser({ address: "0x70997970c51812dc3a010c7d01b50e0d17dc79c8" });
     const { rows } = await db.query<{ role: string }>("SELECT role FROM users WHERE id = $1", [id]);
     expect(rows[0].role).toBe("admin");
+    // the list is the source of truth on every sign-in
+    const saved = process.env.ADMIN_WALLETS;
+    process.env.ADMIN_WALLETS = "";
+    expect(await findOrCreateWalletUser({ address: "0x70997970c51812dc3a010c7d01b50e0d17dc79c8" })).toBe(id);
+    expect((await db.query<{ role: string }>("SELECT role FROM users WHERE id = $1", [id])).rows[0].role).toBe("user");
+    process.env.ADMIN_WALLETS = saved;
+    await findOrCreateWalletUser({ address: "0x70997970c51812dc3a010c7d01b50e0d17dc79c8" });
+    expect((await db.query<{ role: string }>("SELECT role FROM users WHERE id = $1", [id])).rows[0].role).toBe("admin");
     await db.query("UPDATE users SET disabled_at = now() WHERE id = $1", [id]);
     await expect(findOrCreateWalletUser({ address: "0x70997970c51812dc3a010c7d01b50e0d17dc79c8" })).rejects.toThrow(/disabled/);
     await expect(findOrCreateWalletUser({ address: "not-a-wallet" })).rejects.toThrow(/Invalid/);
@@ -105,7 +113,7 @@ describe("accounts and sessions", () => {
 
   it("writes audit logs", async () => {
     const { rows } = await db.query<{ action: string }>("SELECT DISTINCT action FROM audit_logs");
-    expect(rows.map((r) => r.action).sort()).toEqual(["user.login", "user.register"]);
+    expect(rows.map((r) => r.action).sort()).toEqual(["user.login", "user.register", "user.role_sync"]);
   });
 });
 
