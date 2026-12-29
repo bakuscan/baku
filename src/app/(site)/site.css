@@ -1,4 +1,4 @@
-/* Public site. Glass-and-slab language in an Ink purple palette. Everything is scoped under .cx so the app pages keep their own styles. */
+/* Public site. Glass-and-slab language in a purple palette. Everything is scoped under .cx so the app pages keep their own styles. */
 
 .cx {
   --ground: #2a2142; --deep: #1e1733; --steel: #5d47b0; --steel-hi: #7e66d8; --pane: #3b2f60; --frost: #dccfff;
