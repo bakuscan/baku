@@ -9,6 +9,9 @@ import * as cheerio from "cheerio";
 import { HttpError, type HttpClient } from "@/lib/http/client";
 
 const X_API = "https://api.x.com/2";
+/** X API is pay-per-use (each post read is billed), so samples are kept small. */
+export const X_TIMELINE_POSTS = 20;
+export const X_REPLY_POSTS = 30;
 
 export class MissingCredentialsError extends Error {}
 
@@ -51,9 +54,10 @@ export const xApi = {
     );
     return r.data ?? null;
   },
-  timeline: async (http: HttpClient, userId: string) => {
+  /** Recent posts. X bills every post read, so keep the sample small (the API allows 5 to 100). */
+  timeline: async (http: HttpClient, userId: string, max = X_TIMELINE_POSTS) => {
     const r = await http.getJson<{ data?: XPost[] }>(
-      `${X_API}/users/${userId}/tweets?max_results=100&exclude=retweets&tweet.fields=created_at,public_metrics,conversation_id`,
+      `${X_API}/users/${userId}/tweets?max_results=${Math.min(100, Math.max(5, max))}&exclude=retweets&tweet.fields=created_at,public_metrics,conversation_id`,
       { provider: "x", headers: xHeaders(), retries: 1 },
     );
     return r.data ?? [];
@@ -69,7 +73,7 @@ export const xApi = {
   replies: async (http: HttpClient, conversationId: string) => {
     try {
       const r = await http.getJson<{ data?: XPost[]; includes?: { users?: XUser[] } }>(
-        `${X_API}/tweets/search/recent?query=${encodeURIComponent(`conversation_id:${conversationId}`)}&max_results=100&tweet.fields=created_at,public_metrics,author_id&expansions=author_id&user.fields=created_at,public_metrics`,
+        `${X_API}/tweets/search/recent?query=${encodeURIComponent(`conversation_id:${conversationId}`)}&max_results=${X_REPLY_POSTS}&tweet.fields=created_at,public_metrics,author_id&expansions=author_id&user.fields=created_at,public_metrics`,
         { provider: "x", headers: xHeaders(), retries: 0 },
       );
       return { posts: r.data ?? [], users: r.includes?.users ?? [] };

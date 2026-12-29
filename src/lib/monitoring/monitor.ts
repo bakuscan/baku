@@ -111,7 +111,7 @@ export async function takeSnapshot(http: HttpClient, t: WatchTarget): Promise<Sn
       (async () => {
         const u = await xApi.user(http, handle);
         s.xFollowers = u?.public_metrics?.followers_count ?? null;
-        if (u) s.xLastPostAt = (await xApi.timeline(http, u.id))[0]?.created_at ?? null;
+        if (u) s.xLastPostAt = (await xApi.timeline(http, u.id, 5))[0]?.created_at ?? null;
       })().catch((e) => void s.errors.push(`x: ${errorMessage(e)}`)),
     );
   }
