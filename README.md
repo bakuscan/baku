@@ -11,7 +11,7 @@
 
 In Japanese folklore the baku is the creature that eats nightmares. Baku the scanner tries to eat the bad ones before you buy them: it finds a project's site, accounts, code and contracts, tests each one, compares what the project claims with independent sources, and writes a report where every finding links to its evidence.
 
-Live: **https://bakuscan.xyz** · Token: **$BAKU** (Baku Scan). The contract address is published on the website first, once it exists.
+Live: **https://bakuscan.xyz** · X: **[@bakuscan](https://x.com/bakuscan)** · Token: **$BAKU** (Baku Scan). The contract address is published on the website first, once it exists.
 
 ## What it checks
 
