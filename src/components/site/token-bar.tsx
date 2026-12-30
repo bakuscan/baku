@@ -25,3 +25,38 @@ export function TokenBar({ info, name }: { info: TokenInfo; name: string }) {
     </div>
   );
 }
+
+/** Compact CA bar at the bottom of the hero's first screen. */
+export function HeroCaBar({ info, name }: { info: TokenInfo; name: string }) {
+  const [copied, setCopied] = useState(false);
+  const symbol = info.symbol || `$${name.toUpperCase()}`;
+  const short = info.address ? `${info.address.slice(0, 6)}…${info.address.slice(-4)}` : "";
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(info.address);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      /* the address stays selectable */
+    }
+  };
+  if (!info.address) {
+    return (
+      <div className="hero-ca glass is-soon">
+        <b>{symbol}</b>
+        <span className="soon">CA coming soon on {info.chain}</span>
+      </div>
+    );
+  }
+  return (
+    <div className="hero-ca glass">
+      <b>{symbol}</b>
+      <code title={info.address}>
+        <span className="ca-full">{info.address}</span>
+        <span className="ca-short">{short}</span>
+      </code>
+      <button type="button" className="btn glass ghost" onClick={copy}>{copied ? "Copied" : "Copy CA"}</button>
+      {info.buyUrl && <a className="btn glass" href={info.buyUrl} target="_blank" rel="noopener noreferrer">Buy</a>}
+    </div>
+  );
+}

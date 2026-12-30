@@ -93,6 +93,16 @@
 .cx .hero-ctl .ico-btn svg { width: 36%; }
 .cx .hero-ctl .btn { --h: var(--d); --fs: calc(var(--d) * .32); padding: 0 calc(var(--d) * .44); max-width: 100%; }
 .cx .orbit { position: absolute; inset: 0; border-radius: 50%; padding: 1.5px; pointer-events: none; background: conic-gradient(from 0deg, transparent 0 62%, color-mix(in oklab, white 85%, transparent) 72%, transparent 82%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.cx .hero-ca { position: absolute; z-index: 4; left: calc(var(--edge) + var(--hp)); bottom: calc(var(--edge) + var(--hp)); max-width: min(620px, calc(100% - 2 * (var(--edge) + var(--hp)))); display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 7px 0 20px; border-radius: 999px; --gl: var(--pane); }
+.cx .hero-ca.is-soon { padding-right: 20px; }
+.cx .hero-ca b { flex: none; font: 400 16px/1 var(--f-display); font-stretch: var(--wide); }
+.cx .hero-ca code { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 13px/1 ui-monospace, Menlo, monospace; color: var(--ink-2); }
+.cx .hero-ca .ca-short { display: none; }
+.cx .hero-ca .soon { font-size: 14px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cx .hero-ca .btn { flex: none; --h: 42px; --fs: 14px; padding: 0 16px; --gl: var(--hot); }
+.cx .hero-ca .ghost { --gl: var(--steel); }
+@media (max-width: 1100px) { .cx .hero-ca .ca-full { display: none; } .cx .hero-ca .ca-short { display: inline; } }
+@media (max-width: 760px) { .cx .hero-ca { left: 12px; right: 12px; bottom: 12px; max-width: none; height: 52px; padding-left: 16px; } .cx .hero-ca.is-soon { justify-content: center; } .cx .hero-ca .btn { --h: 38px; --fs: 13px; padding: 0 13px; } }
 .cx .hero-copy { position: absolute; z-index: 2; pointer-events: none; inset: calc(var(--hdr) + var(--edge) + var(--hp)) calc(var(--edge) + var(--hp)) calc(var(--edge) + var(--hp)); display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 20px clamp(28px, 5vw, 80px); align-items: start; }
 .cx .hero-copy > * { pointer-events: auto; }
 .cx .hero h1 { font-size: var(--t-hero); line-height: .98; max-width: 12.5ch; }

@@ -3,7 +3,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 
 import { Landing } from "@/components/site/landing";
-import { TokenBar } from "@/components/site/token-bar";
+import { HeroCaBar, TokenBar } from "@/components/site/token-bar";
 import { BRAND } from "@/lib/brand";
 import { TOKEN } from "@/lib/token";
 import { getTokenInfo } from "@/lib/token-info";
@@ -19,9 +19,19 @@ async function LiveTokenBar() {
   return <TokenBar info={await getTokenInfo()} name={BRAND.name} />;
 }
 
+async function LiveHeroCaBar() {
+  await connection();
+  return <HeroCaBar info={await getTokenInfo()} name={BRAND.name} />;
+}
+
 export default function HomePage() {
   return (
     <Landing
+      heroTokenSlot={
+        <Suspense fallback={<HeroCaBar info={{ ...TOKEN }} name={BRAND.name} />}>
+          <LiveHeroCaBar />
+        </Suspense>
+      }
       tokenSlot={
         <Suspense fallback={<TokenBar info={{ ...TOKEN }} name={BRAND.name} />}>
           <LiveTokenBar />

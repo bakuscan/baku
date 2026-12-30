@@ -77,7 +77,7 @@ const FAQ: [string, string][] = [
 const usd = (n: number | null) => (n === null ? "Custom" : `$${n}`);
 const count = (n: number | null) => (n === null ? "Unlimited" : String(n));
 
-export function Landing({ tokenSlot }: { tokenSlot?: React.ReactNode }) {
+export function Landing({ tokenSlot, heroTokenSlot }: { tokenSlot?: React.ReactNode; heroTokenSlot?: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -242,6 +242,7 @@ export function Landing({ tokenSlot }: { tokenSlot?: React.ReactNode }) {
                 <li className="chip glass"><Svg d={I.check} box={16} sw={1.6} />No email, no gas</li>
               </ul>
             </div>
+            {heroTokenSlot}
           </div>
         </section>
 
