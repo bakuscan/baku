@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { HealthCheckButton, LimitsEditor, RetryButton, UserControls } from "@/components/admin/admin-controls";
+import { HealthCheckButton, LimitsEditor, RetryButton, TokenEditor, UserControls } from "@/components/admin/admin-controls";
+import { getTokenInfo } from "@/lib/token-info";
 import { PageHeader } from "@/components/common/page-header";
 import { Pill } from "@/components/common/status";
 import { IntegrationList, IntegrationListSkeleton } from "@/components/integrations/integration-list";
@@ -167,6 +168,7 @@ async function AdminConsole() {
   });
 
   const s = data.stats;
+  const token = await getTokenInfo();
   return (
     <div className="space-y-6">
       <PageHeader title="Admin" description="Users, job queue, integration health, usage limits and error review." />
@@ -278,6 +280,16 @@ async function AdminConsole() {
           </CardContent>
         </Card>
       </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Token on the website</CardTitle>
+          <CardDescription>The CA and buy link shown on the homepage. Saving updates the site right away, no redeploy.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <TokenEditor initial={token} />
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>

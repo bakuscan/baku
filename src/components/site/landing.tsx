@@ -9,7 +9,6 @@ import { CHAINS } from "@/lib/chains/registry";
 import { PLANS } from "@/lib/config/plans";
 import { CATEGORIES } from "@/lib/scoring/methodology";
 import { classifyTarget } from "@/lib/targets/classify";
-import { TOKEN } from "@/lib/token";
 import { X_HANDLE } from "@/lib/x-handle";
 
 const I = {
@@ -78,13 +77,12 @@ const FAQ: [string, string][] = [
 const usd = (n: number | null) => (n === null ? "Custom" : `$${n}`);
 const count = (n: number | null) => (n === null ? "Unlimited" : String(n));
 
-export function Landing() {
+export function Landing({ tokenSlot }: { tokenSlot?: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [target, setTarget] = useState("");
   const [qa, setQa] = useState<number | null>(0);
-  const [copied, setCopied] = useState(false);
   const check = target.trim() ? classifyTarget(target.trim()) : null;
   const chains = CHAINS;
   const cats = [...CATEGORIES].sort((a, b) => b.weight - a.weight);
@@ -198,7 +196,6 @@ export function Landing() {
     return () => cleanup();
   }, []);
 
-  const copyCa = async () => { try { await navigator.clipboard.writeText(TOKEN.address); setCopied(true); setTimeout(() => setCopied(false), 1600); } catch { /* user can select the text */ } };
   const name = BRAND.name;
 
   return (
@@ -391,12 +388,7 @@ export function Landing() {
             <Link className="lnk" href="/pricing">Pricing</Link>
           </nav>
         </div>
-        <div className="token glass">
-          <b>{TOKEN.symbol || `$${name.toUpperCase()}`}</b>
-          {TOKEN.address ? <code>{TOKEN.address}</code> : <span className="soon">Contract address coming soon, on {TOKEN.chain}</span>}
-          {TOKEN.address && <button type="button" className="btn glass ghost" onClick={copyCa}>{copied ? "Copied" : "Copy CA"}</button>}
-          {TOKEN.address && TOKEN.buyUrl && <a className="btn glass" href={TOKEN.buyUrl} target="_blank" rel="noopener noreferrer">Buy</a>}
-        </div>
+        {tokenSlot}
         <div className="foot-base"><span>© 2026 {name}. Indicators, not investment advice.</span><Link className="lnk" href="/privacy">Privacy</Link><Link className="lnk" href="/terms">Terms</Link></div>
         <div className="foot-mark"><span className="wordmark" style={{ ["--len" as string]: name.length }}>{name.toLowerCase()}</span></div>
       </footer>

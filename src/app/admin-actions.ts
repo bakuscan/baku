@@ -87,6 +87,31 @@ export async function updateLimitsAction(limits: unknown): Promise<ActionState> 
   return { ok: "Usage limits updated." };
 }
 
+const TokenSchema = z.object({
+  address: z.string().trim().regex(/^(0x[0-9a-fA-F]{40})?$/, "The contract address must be 0x followed by 40 hex characters."),
+  buyUrl: z.string().trim().max(500).refine((u) => u === "" || /^https:\/\/[^\s]+$/.test(u), "The buy link must start with https://"),
+  symbol: z.string().trim().max(20).regex(/^(\$?[A-Za-z0-9]{1,15})?$/, "The symbol can only use letters and numbers."),
+  chain: z.string().trim().max(40),
+});
+
+/** The token shown on the public site (CA, buy link). Takes effect on the next page load, no redeploy. */
+export async function setTokenInfoAction(input: unknown): Promise<ActionState> {
+  const admin = await requireAdmin();
+  const parsed = TokenSchema.safeParse(input);
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Invalid token settings." };
+  const v = { ...parsed.data, symbol: parsed.data.symbol && !parsed.data.symbol.startsWith("$") ? `$${parsed.data.symbol}` : parsed.data.symbol };
+  await asUser({ id: admin.id, role: "admin" }, async (q) => {
+    await q.query(
+      "INSERT INTO system_settings (key, value, updated_by) VALUES ('token', $1, $2) ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value, updated_by=EXCLUDED.updated_by, updated_at=now()",
+      [JSON.stringify(v), admin.id],
+    );
+  });
+  await asSystem((q) => audit(q, { userId: admin.id, action: "admin.update_token", data: v }));
+  revalidatePath("/");
+  revalidatePath("/admin");
+  return { ok: v.address ? "Saved. The CA is on the website now." : "Saved. The website shows \"coming soon\"." };
+}
+
 export async function retryInvestigationAction(investigationId: string): Promise<ActionState> {
   const admin = await requireAdmin();
   if (!isUuid(investigationId)) return { error: "Invalid request." };

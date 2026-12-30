@@ -9,12 +9,14 @@ import {
   runHealthChecksAction,
   setUserDisabledAction,
   setUserPlanAction,
+  setTokenInfoAction,
   setUserRoleAction,
   updateLimitsAction,
 } from "@/app/admin-actions";
 import { Button } from "@/components/ui/button";
 import type { PlanLimits } from "@/lib/config/limits";
 import type { PlanId } from "@/lib/config/plans";
+import type { TokenInfo } from "@/lib/token-info";
 
 function useAction() {
   const [pending, start] = useTransition();
@@ -132,6 +134,44 @@ export function LimitsEditor({ initial }: { initial: Record<PlanId, PlanLimits> 
       <Button size="sm" disabled={pending} onClick={() => run(() => updateLimitsAction(limits))}>
         Save limits
       </Button>
+    </div>
+  );
+}
+
+const inputClass = "h-9 w-full rounded-md border border-input bg-input/30 px-3 text-sm";
+
+/** CA, buy link, symbol and chain shown on the public site. */
+export function TokenEditor({ initial }: { initial: TokenInfo }) {
+  const [v, setV] = useState(initial);
+  const { pending, run } = useAction();
+  const field = (k: keyof TokenInfo, label: string, placeholder: string, mono = false) => (
+    <label className="block space-y-1">
+      <span className="text-xs text-muted-foreground">{label}</span>
+      <input
+        value={v[k]}
+        placeholder={placeholder}
+        spellCheck={false}
+        onChange={(e) => setV((x) => ({ ...x, [k]: e.target.value }))}
+        className={`${inputClass} ${mono ? "font-mono" : ""}`}
+      />
+    </label>
+  );
+  return (
+    <div className="space-y-3">
+      {field("address", "Contract address (CA)", "0x...", true)}
+      {field("buyUrl", "Buy link", "https://...")}
+      <div className="grid gap-3 sm:grid-cols-2">
+        {field("symbol", "Symbol", "$BAKU")}
+        {field("chain", "Chain", "Robinhood Chain")}
+      </div>
+      <div className="flex gap-2">
+        <Button size="sm" disabled={pending} onClick={() => run(() => setTokenInfoAction(v))}>
+          {pending ? <Loader2 className="size-3.5 animate-spin" /> : null} Save
+        </Button>
+        <Button size="sm" variant="outline" disabled={pending || !v.address} onClick={() => { const c = { ...v, address: "", buyUrl: "" }; setV(c); run(() => setTokenInfoAction(c)); }}>
+          Remove CA
+        </Button>
+      </div>
     </div>
   );
 }
